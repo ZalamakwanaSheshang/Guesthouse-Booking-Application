@@ -1,0 +1,60 @@
+# ========================
+# GENERAL / OS FILES
+# ========================
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# ========================
+# ANGULAR / FRONTEND
+# ========================
+# Dependencies
+node_modules/
+
+# Build Output
+/Frontend/dist/
+/dist/
+/out-tsc/
+
+# Angular Temporary Files
+.angular/
+.sass-cache/
+connect.lock
+coverage/
+libpeerconnection.log
+npm-debug.log
+yarn-error.log
+testem.log
+
+# ========================
+# .NET / BACKEND
+# ========================
+# Build Results (Heavy folders)
+[Bb]in/
+[Oo]bj/
+
+# User-specific files (Do not commit these)
+*.user
+*.userosscache
+*.suo
+
+# Visual Studio Cache
+.vs/
+.vscode/
+
+# Environment Config (Keep secrets safe!)
+# Adjust if you want to share development settings
+**/appsettings.Development.json
+**/appsettings.Local.json
+
+# Migrations (Optional: Usually you DO want to commit these, 
+# but ignoring specific migration logs is fine)
+migration_log.txt
+
+# ========================
+# DATABASE
+# ========================
+*.mdf
+*.ldf
+*.sqlite
