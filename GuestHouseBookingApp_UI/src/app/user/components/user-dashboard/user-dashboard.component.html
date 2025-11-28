@@ -1,0 +1,89 @@
+<mat-card class="dashboard-wrapper">
+  <div class="header-row">
+    <div>
+      <h2 class="title">Welcome Back, {{ username }}!</h2>
+      <p class="subtitle">Here is a quick summary of your bookings</p>
+    </div>
+  </div>
+
+  <!-- LOADING -->
+  <div *ngIf="loading" class="loading-area">
+    <mat-spinner></mat-spinner>
+  </div>
+
+  <!-- STATS GRID -->
+  <div *ngIf="!loading && stats" class="stats-grid">
+    <mat-card class="stat-card total">
+      <div class="icon-wrap total-icon">
+        <mat-icon>event_note</mat-icon>
+      </div>
+      <div class="info">
+        <h3>Total Bookings</h3>
+        <p class="value">{{ stats.total }}</p>
+      </div>
+    </mat-card>
+
+    <mat-card class="stat-card pending">
+      <div class="icon-wrap pending-icon">
+        <mat-icon>schedule</mat-icon>
+      </div>
+      <div class="info">
+        <h3>Pending</h3>
+        <p class="value">{{ stats.pending }}</p>
+      </div>
+    </mat-card>
+
+    <mat-card class="stat-card approved">
+      <div class="icon-wrap approved-icon">
+        <mat-icon>check_circle</mat-icon>
+      </div>
+      <div class="info">
+        <h3>Approved</h3>
+        <p class="value">{{ stats.approved }}</p>
+      </div>
+    </mat-card>
+
+    <mat-card class="stat-card cancelled">
+      <div class="icon-wrap cancelled-icon">
+        <mat-icon>cancel</mat-icon>
+      </div>
+      <div class="info">
+        <h3>Cancelled</h3>
+        <p class="value">{{ stats.cancelled }}</p>
+      </div>
+    </mat-card>
+
+    <mat-card class="stat-card upcoming">
+      <div class="icon-wrap upcoming-icon">
+        <mat-icon>event_available</mat-icon>
+      </div>
+      <div class="info">
+        <h3>Upcoming</h3>
+        <p class="value">{{ stats.upcoming }}</p>
+      </div>
+    </mat-card>
+  </div>
+
+  <!-- ACTION BUTTONS -->
+  <div class="action-buttons">
+    <button
+      mat-flat-button
+      color="primary"
+      class="premium-btn"
+      routerLink="/user/booking-form"
+    >
+      <mat-icon>add_circle</mat-icon>
+      Book a Stay
+    </button>
+
+    <button
+      mat-stroked-button
+      color="accent"
+      class="premium-outline-btn"
+      routerLink="/user/booking-history"
+    >
+      <mat-icon>history</mat-icon>
+      View History
+    </button>
+  </div>
+</mat-card>

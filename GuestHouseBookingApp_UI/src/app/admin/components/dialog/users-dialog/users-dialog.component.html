@@ -1,0 +1,96 @@
+<h2 mat-dialog-title class="dialog-title">
+  <mat-icon class="title-icon">person</mat-icon>
+  {{ isEdit ? "Edit User" : "Add User" }}
+</h2>
+
+<mat-dialog-content [formGroup]="form" class="dialog-body">
+  <div class="row">
+    <!-- First Name -->
+    <mat-form-field appearance="outline" class="full">
+      <mat-label>First Name</mat-label>
+      <input matInput formControlName="firstName" />
+      <mat-error *ngIf="form.get('firstName')?.hasError('required')">
+        First Name is required
+      </mat-error>
+    </mat-form-field>
+
+    <!-- Last Name -->
+    <mat-form-field appearance="outline" class="full">
+      <mat-label>Last Name</mat-label>
+      <input matInput formControlName="lastName" />
+      <mat-error *ngIf="form.get('lastName')?.hasError('required')">
+        Last Name is required
+      </mat-error>
+    </mat-form-field>
+  </div>
+
+  <div class="row">
+    <!-- Email -->
+    <mat-form-field appearance="outline" class="full">
+      <mat-label>Email</mat-label>
+      <input matInput formControlName="emailId" />
+      <mat-error *ngIf="form.get('emailId')?.hasError('required')">
+        Email is required
+      </mat-error>
+      <mat-error *ngIf="form.get('emailId')?.hasError('email')">
+        Enter a valid email
+      </mat-error>
+    </mat-form-field>
+  </div>
+
+  <div class="row">
+    <!-- Username -->
+    <mat-form-field appearance="outline" class="full">
+      <mat-label>Username</mat-label>
+      <input matInput formControlName="username" />
+      <mat-error *ngIf="form.get('username')?.hasError('required')">
+        Username is required
+      </mat-error>
+    </mat-form-field>
+
+    <!-- Password (Only when adding user) -->
+    <mat-form-field appearance="outline" class="full" *ngIf="!isEdit">
+      <mat-label>Password</mat-label>
+      <input matInput type="password" formControlName="password" />
+      <mat-error *ngIf="form.get('password')?.hasError('required')">
+        Password is required
+      </mat-error>
+    </mat-form-field>
+  </div>
+
+  <div class="row">
+    <!-- Contact Number -->
+    <mat-form-field appearance="outline" class="full">
+      <mat-label>Contact Number</mat-label>
+      <input matInput formControlName="contactNumber" />
+    </mat-form-field>
+
+    <!-- Role -->
+    <mat-form-field appearance="outline" class="full">
+      <mat-label>Role</mat-label>
+      <mat-select formControlName="role">
+        <mat-option *ngFor="let r of roles" [value]="r">{{ r }}</mat-option>
+      </mat-select>
+      <mat-error *ngIf="form.get('role')?.hasError('required')">
+        Role is required
+      </mat-error>
+    </mat-form-field>
+  </div>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end" class="dialog-actions">
+  <button mat-button (click)="close()">
+    <mat-icon>close</mat-icon>
+    Cancel
+  </button>
+
+  <button
+    mat-flat-button
+    color="primary"
+    (click)="save()"
+    [disabled]="form.invalid"
+  >
+    <mat-icon>save</mat-icon>
+    Save
+  </button>
+</mat-dialog-actions>

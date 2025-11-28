@@ -1,0 +1,59 @@
+<h2 mat-dialog-title class="dialog-title">
+  <mat-icon class="title-icon">king_bed</mat-icon>
+  {{ data?.bedId ? "Edit Bed" : "Add Bed" }}
+</h2>
+
+<mat-dialog-content [formGroup]="form" class="dialog-content">
+  <!-- Guest House -->
+  <mat-form-field appearance="outline" class="full">
+    <mat-label>Select Guest House</mat-label>
+    <mat-select
+      formControlName="guestHouseId"
+      (selectionChange)="onGuestHouseChange()"
+    >
+      <mat-option *ngFor="let gh of guestHouses" [value]="gh.guestHouseId">
+        {{ gh.guestHouseName }}
+      </mat-option>
+    </mat-select>
+  </mat-form-field>
+
+  <!-- Room -->
+  <mat-form-field appearance="outline" class="full">
+    <mat-label>Select Room</mat-label>
+    <mat-select formControlName="roomId">
+      <mat-option *ngFor="let r of rooms" [value]="r.roomId">
+        {{ r.roomName }} ({{ r.roomNo }})
+      </mat-option>
+    </mat-select>
+  </mat-form-field>
+
+  <!-- Bed Name -->
+  <mat-form-field appearance="outline" class="full">
+    <mat-label>Bed Name</mat-label>
+    <input matInput formControlName="bedName" />
+  </mat-form-field>
+
+  <!-- Bed Number -->
+  <mat-form-field appearance="outline" class="full">
+    <mat-label>Bed No</mat-label>
+    <input matInput formControlName="bedNo" />
+  </mat-form-field>
+
+  <!-- Description -->
+  <mat-form-field appearance="outline" class="full">
+    <mat-label>Description</mat-label>
+    <textarea matInput rows="3" formControlName="bedDescription"></textarea>
+  </mat-form-field>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end" class="dialog-actions">
+  <button mat-button (click)="close()">Cancel</button>
+  <button
+    mat-flat-button
+    color="primary"
+    [disabled]="form.invalid"
+    (click)="save()"
+  >
+    Save
+  </button>
+</mat-dialog-actions>

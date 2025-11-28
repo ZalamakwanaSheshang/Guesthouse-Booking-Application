@@ -1,0 +1,27 @@
+<h2 mat-dialog-title>Review Booking #{{ data.bookingId }}</h2>
+<mat-dialog-content [formGroup]="form">
+  <mat-form-field appearance="fill" class="full">
+    <mat-label>Action</mat-label>
+    <mat-select formControlName="action">
+      <mat-option value="Approved">Approve</mat-option>
+      <mat-option value="Rejected">Reject</mat-option>
+    </mat-select>
+  </mat-form-field>
+
+  <mat-form-field appearance="fill" class="full">
+    <mat-label>Admin Remarks</mat-label>
+    <textarea matInput rows="4" formControlName="adminRemarks"></textarea>
+  </mat-form-field>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button (click)="close()">Cancel</button>
+  <button
+    mat-flat-button
+    color="primary"
+    (click)="submit()"
+    [disabled]="form.invalid"
+  >
+    Submit
+  </button>
+</mat-dialog-actions>

@@ -1,0 +1,46 @@
+.dialog-title {
+  display: flex;
+  align-items: center;
+  font-size: 22px;
+  font-weight: 600;
+  padding-bottom: 5px;
+}
+
+.title-icon {
+  margin-right: 10px;
+  font-size: 28px;
+  color: #3f51b5;
+}
+
+.dialog-body {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding-top: 10px;
+}
+
+.full {
+  width: 100%;
+}
+
+mat-form-field {
+  background: white;
+  border-radius: 8px;
+}
+
+.dialog-actions {
+  padding: 15px;
+}
+
+.save-btn mat-icon,
+.cancel-btn mat-icon {
+  margin-right: 6px;
+}
+
+.save-btn {
+  font-weight: 600;
+}
+
+.cancel-btn {
+  color: #757575;
+}

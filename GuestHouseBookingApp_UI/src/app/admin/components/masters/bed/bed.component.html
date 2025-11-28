@@ -1,0 +1,122 @@
+<div class="header-area">
+  <h2 class="title">
+    <mat-icon class="title-icon">hotel</mat-icon>
+    Bed Master
+  </h2>
+
+  <!-- Guest House Filter -->
+  <mat-form-field appearance="outline" class="dropdown-field">
+    <mat-label>Select Guest House</mat-label>
+    <mat-select
+      [(value)]="selectedGuestHouseId"
+      (selectionChange)="onGuestHouseChange()"
+    >
+      <mat-option [value]="null">All Guest Houses</mat-option>
+      <mat-option *ngFor="let gh of guestHouses" [value]="gh.guestHouseId">
+        {{ gh.guestHouseName }}
+      </mat-option>
+    </mat-select>
+  </mat-form-field>
+
+  <!-- Room Filter -->
+  <mat-form-field
+    appearance="outline"
+    class="dropdown-field"
+    *ngIf="rooms.length > 0"
+  >
+    <mat-label>Select Room</mat-label>
+    <mat-select [(value)]="selectedRoomId" (selectionChange)="onRoomChange()">
+      <mat-option *ngFor="let r of rooms" [value]="r.roomId">
+        {{ r.roomName }} ({{ r.roomNo }})
+      </mat-option>
+    </mat-select>
+  </mat-form-field>
+
+  <!-- Clear button -->
+  <button
+    mat-stroked-button
+    color="primary"
+    class="clear-btn"
+    (click)="clearFilters()"
+  >
+    <mat-icon>filter_alt_off</mat-icon>
+    Clear Filters
+  </button>
+
+  <button mat-flat-button color="primary" class="add-btn" (click)="addBed()">
+    <mat-icon>add</mat-icon>
+    Add Bed
+  </button>
+</div>
+
+<!-- BED TABLE -->
+<div class="table-area">
+  <table
+    mat-table
+    [dataSource]="dataSource"
+    class="mat-elevation-z8 full-width-table"
+  >
+    <!-- Bed ID -->
+    <ng-container matColumnDef="bedId">
+      <th mat-header-cell *matHeaderCellDef>Bed ID</th>
+      <td mat-cell *matCellDef="let b">{{ b.bedId }}</td>
+    </ng-container>
+
+    <!-- Bed Name -->
+    <ng-container matColumnDef="bedName">
+      <th mat-header-cell *matHeaderCellDef>Bed Name</th>
+      <td mat-cell *matCellDef="let b">{{ b.bedName }}</td>
+    </ng-container>
+
+    <!-- Bed Number -->
+    <ng-container matColumnDef="bedNo">
+      <th mat-header-cell *matHeaderCellDef>Bed No</th>
+      <td mat-cell *matCellDef="let b">{{ b.bedNo }}</td>
+    </ng-container>
+
+    <!-- Guest House -->
+    <ng-container matColumnDef="guestHouse">
+      <th mat-header-cell *matHeaderCellDef>Guest House</th>
+      <td mat-cell *matCellDef="let b">{{ b.guestHouseName }}</td>
+    </ng-container>
+
+    <!-- Room -->
+    <ng-container matColumnDef="room">
+      <th mat-header-cell *matHeaderCellDef>Room</th>
+      <td mat-cell *matCellDef="let b">{{ b.roomNo }}</td>
+    </ng-container>
+
+    <!-- Actions -->
+    <ng-container matColumnDef="actions">
+      <th mat-header-cell *matHeaderCellDef>Actions</th>
+      <td mat-cell *matCellDef="let b">
+        <button
+          mat-icon-button
+          color="primary"
+          matTooltip="Edit Bed"
+          (click)="editBed(b)"
+        >
+          <mat-icon>edit</mat-icon>
+        </button>
+        <button
+          mat-icon-button
+          color="warn"
+          matTooltip="Delete Bed"
+          (click)="deleteBed(b.bedId)"
+        >
+          <mat-icon>delete</mat-icon>
+        </button>
+      </td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+    <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+  </table>
+
+  <mat-paginator
+    [pageSize]="10"
+    [pageSizeOptions]="[10, 25, 50]"
+    showFirstLastButtons
+  >
+  </mat-paginator>
+</div>

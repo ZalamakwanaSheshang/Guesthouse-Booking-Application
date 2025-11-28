@@ -1,0 +1,98 @@
+<mat-sidenav-container class="sidenav-container">
+  <!-- SIDEBAR -->
+  <mat-sidenav #drawer mode="side" opened class="sidenav">
+    <!-- Sidebar Header -->
+    <div class="side-header">
+      <mat-icon class="panel-icon">account_circle</mat-icon>
+      <span>USER</span>
+    </div>
+
+    <mat-nav-list class="nav-list">
+      <a
+        mat-list-item
+        routerLink="/user/dashboard"
+        routerLinkActive="active-link"
+      >
+        <div class="nav-item">
+          <mat-icon class="nav-icon">dashboard</mat-icon>
+          <span>Dashboard</span>
+        </div>
+      </a>
+
+      <a
+        mat-list-item
+        routerLink="/user/booking-form"
+        routerLinkActive="active-link"
+      >
+        <div class="nav-item">
+          <mat-icon class="nav-icon">edit_calendar</mat-icon>
+          <span>Booking Form</span>
+        </div>
+      </a>
+
+      <a
+        mat-list-item
+        routerLink="/user/booking-history"
+        routerLinkActive="active-link"
+      >
+        <div class="nav-item">
+          <mat-icon class="nav-icon">history</mat-icon>
+          <span>Booking History</span>
+        </div>
+      </a>
+
+      <!-- <a
+        mat-list-item
+        routerLink="/user/profile"
+        routerLinkActive="active-link"
+      >
+        <div class="nav-item">
+          <mat-icon class="nav-icon">person</mat-icon>
+          <span>Profile</span>
+        </div>
+      </a> -->
+    </mat-nav-list>
+  </mat-sidenav>
+
+  <!-- MAIN CONTENT -->
+  <mat-sidenav-content>
+    <!-- HEADER -->
+    <mat-toolbar color="primary" class="top-toolbar">
+      <button mat-icon-button (click)="drawer.toggle()">
+        <mat-icon>menu</mat-icon>
+      </button>
+      <!-- <span class="flex-spacer"></span>
+      <img
+        class="logo"
+        src="assets\images\LoginLogo.png"
+        alt="Welcome to SkillStack!"
+      /> -->
+
+      <span class="flex-spacer"></span>
+
+      <!-- USER MENU -->
+      <button mat-button [matMenuTriggerFor]="menu" class="user-btn">
+        <mat-icon>account_circle</mat-icon>
+        {{ username }}
+        <mat-icon>arrow_drop_down</mat-icon>
+      </button>
+
+      <mat-menu #menu="matMenu">
+        <button mat-menu-item routerLink="/user/profile">
+          <mat-icon>person</mat-icon>
+          <span>Profile</span>
+        </button>
+
+        <button mat-menu-item (click)="logout()">
+          <mat-icon>logout</mat-icon>
+          <span>Logout</span>
+        </button>
+      </mat-menu>
+    </mat-toolbar>
+
+    <!-- ROUTER VIEW -->
+    <div class="content-container">
+      <router-outlet></router-outlet>
+    </div>
+  </mat-sidenav-content>
+</mat-sidenav-container>

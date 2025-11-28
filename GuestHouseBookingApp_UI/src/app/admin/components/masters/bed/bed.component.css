@@ -1,0 +1,87 @@
+/* Header Section */
+.header-area {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 15px;
+  flex-wrap: wrap;
+}
+
+.title {
+  display: flex;
+  align-items: center;
+  font-size: 26px;
+  font-weight: 600;
+}
+
+.title-icon {
+  font-size: 30px;
+  margin-right: 8px;
+  color: #1976d2;
+}
+
+/* Filters */
+.dropdown-field {
+  width: 220px;
+}
+
+.add-btn {
+  margin-left: auto;
+  height: 40px;
+  display: flex;
+  align-items: center;
+}
+
+.clear-btn {
+  height: 40px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.clear-btn mat-icon {
+  font-size: 20px;
+}
+
+/* Table Layout */
+.table-area {
+  margin-top: 10px;
+}
+
+.full-width-table {
+  width: 100%;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 0.2rem;
+}
+
+table th {
+  font-weight: 600;
+  background: #f7f7f7;
+}
+
+/* Action Buttons */
+mat-icon {
+  font-size: 20px;
+}
+
+/* mat-paginator */
+mat-paginator {
+  background-color: transparent;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .header-area {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .dropdown-field {
+    width: 100%;
+  }
+
+  .add-btn {
+    width: 100%;
+  }
+}

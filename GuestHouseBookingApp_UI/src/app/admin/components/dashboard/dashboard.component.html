@@ -1,0 +1,128 @@
+<!-- HEADER -->
+<div class="dashboard-header">
+  <h1>Admin Dashboard</h1>
+  <p class="subtitle">Overview of guest house metrics and booking activity</p>
+</div>
+
+<!-- METRIC CARDS -->
+<div class="metric-grid">
+  <mat-card class="metric-card card-users">
+    <div class="icon"><mat-icon>people</mat-icon></div>
+    <div class="content">
+      <p class="label">Total Users</p>
+      <h2>{{ stats.totalUsers }}</h2>
+    </div>
+  </mat-card>
+
+  <mat-card class="metric-card card-guesthouse">
+    <div class="icon"><mat-icon>home_work</mat-icon></div>
+    <div class="content">
+      <p class="label">Guest Houses</p>
+      <h2>{{ stats.totalGuestHouses }}</h2>
+    </div>
+  </mat-card>
+
+  <mat-card class="metric-card card-rooms">
+    <div class="icon"><mat-icon>meeting_room</mat-icon></div>
+    <div class="content">
+      <p class="label">Rooms</p>
+      <h2>{{ stats.totalRooms }}</h2>
+    </div>
+  </mat-card>
+
+  <mat-card class="metric-card card-beds">
+    <div class="icon"><mat-icon>king_bed</mat-icon></div>
+    <div class="content">
+      <p class="label">Beds</p>
+      <h2>{{ stats.totalBeds }}</h2>
+    </div>
+  </mat-card>
+
+  <mat-card class="metric-card card-pending">
+    <div class="icon"><mat-icon>pending_actions</mat-icon></div>
+    <div class="content">
+      <p class="label">Pending Bookings</p>
+      <h2>{{ stats.pendingBookings }}</h2>
+    </div>
+  </mat-card>
+
+  <mat-card class="metric-card card-approved">
+    <div class="icon"><mat-icon>check_circle</mat-icon></div>
+    <div class="content">
+      <p class="label">Approved Bookings</p>
+      <h2>{{ stats.approvedBookings }}</h2>
+    </div>
+  </mat-card>
+</div>
+
+<!-- CHART SECTION (STATUS + INVENTORY) -->
+<div class="charts-grid">
+  <mat-card class="chart-card">
+    <mat-card-title>Booking Status Overview</mat-card-title>
+    <canvas
+      baseChart
+      [data]="bookingChartData"
+      [type]="doughnutChartType"
+    ></canvas>
+  </mat-card>
+
+  <mat-card class="chart-card">
+    <mat-card-title>Inventory Overview</mat-card-title>
+    <canvas
+      baseChart
+      [data]="inventoryChartData"
+      [type]="barChartType"
+    ></canvas>
+  </mat-card>
+</div>
+
+<!-- QUICK LINKS -->
+<div class="quick-links">
+  <mat-card routerLink="/admin/booking-management" class="link-card">
+    <mat-icon>event_available</mat-icon>
+    <p>Manage Bookings</p>
+  </mat-card>
+
+  <mat-card routerLink="/admin/masters/guest-house" class="link-card">
+    <mat-icon>home_work</mat-icon>
+    <p>Guest Houses</p>
+  </mat-card>
+
+  <mat-card routerLink="/admin/masters/users" class="link-card">
+    <mat-icon>people</mat-icon>
+    <p>Users</p>
+  </mat-card>
+</div>
+
+<!-- MONTHLY TRENDS -->
+<mat-card class="chart-card">
+  <mat-card-title>Monthly Booking Trend</mat-card-title>
+  <canvas baseChart [data]="monthlyTrendData" [type]="lineChartType"></canvas>
+</mat-card>
+
+<!-- ROOM OCCUPANCY HEATMAP -->
+<mat-card class="chart-card">
+  <mat-card-title>Room Occupancy Heatmap</mat-card-title>
+  <canvas baseChart [data]="occupancyData" [type]="barChartType"></canvas>
+</mat-card>
+
+<!-- GUEST HOUSE PERFORMANCE -->
+<mat-card class="chart-card">
+  <mat-card-title>Top Guest Houses (Bookings)</mat-card-title>
+  <canvas baseChart [data]="ghPerformanceData" [type]="barChartType"></canvas>
+</mat-card>
+
+<!-- TODAY ACTIVITY TIMELINE -->
+<mat-card class="timeline-card">
+  <mat-card-title>Today's Activity</mat-card-title>
+
+  <div *ngIf="timeline.length === 0" class="empty">No activity yet today.</div>
+
+  <div class="timeline" *ngFor="let t of timeline">
+    <div class="dot" [ngClass]="t.status.toLowerCase()"></div>
+    <div class="info">
+      <h4>{{ t.status }} (Booking #{{ t.bookingId }})</h4>
+      <p>{{ t.user }} — {{ t.time | date : "shortTime" }}</p>
+    </div>
+  </div>
+</mat-card>

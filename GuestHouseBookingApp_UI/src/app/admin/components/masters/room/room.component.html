@@ -1,0 +1,135 @@
+<div class="header-area">
+  <h2 class="title">
+    <mat-icon>meeting_room</mat-icon>
+    Room Master
+  </h2>
+
+  <div class="filters">
+    <!-- Guest House Filter -->
+    <mat-form-field appearance="outline" class="filter-field">
+      <mat-label>Filter by Guest House</mat-label>
+      <mat-select
+        [(value)]="selectedGuestHouseId"
+        (selectionChange)="filterByGuestHouse()"
+      >
+        <mat-option [value]="null">All Guest Houses</mat-option>
+        <mat-option *ngFor="let gh of guestHouses" [value]="gh.guestHouseId">
+          {{ gh.guestHouseName }}
+        </mat-option>
+      </mat-select>
+      <mat-icon matSuffix>home</mat-icon>
+    </mat-form-field>
+
+    <!-- Status Filter -->
+    <mat-form-field appearance="outline" class="filter-field">
+      <mat-label>Status</mat-label>
+      <mat-select
+        [(value)]="selectedStatus"
+        (selectionChange)="applyStatusFilter()"
+      >
+        <mat-option [value]="null">All</mat-option>
+        <mat-option value="Active">Active</mat-option>
+        <mat-option value="Inactive">Inactive</mat-option>
+      </mat-select>
+      <mat-icon matSuffix>verified</mat-icon>
+    </mat-form-field>
+
+    <!-- Clear Button -->
+    <button
+      mat-stroked-button
+      color="primary"
+      class="clear-btn"
+      (click)="clearFilters()"
+    >
+      <mat-icon>filter_alt_off</mat-icon>
+      Clear Filters
+    </button>
+
+    <!-- Add Room -->
+    <button mat-flat-button color="primary" class="add-btn" (click)="addRoom()">
+      <mat-icon>add</mat-icon>
+      Add Room
+    </button>
+  </div>
+</div>
+
+<!-- Room Table -->
+<div class="table-area">
+  <table
+    mat-table
+    [dataSource]="dataSource"
+    class="mat-elevation-z3 full-width-table"
+  >
+    <!-- Room ID -->
+    <ng-container matColumnDef="roomId">
+      <th mat-header-cell *matHeaderCellDef>Room ID</th>
+      <td mat-cell *matCellDef="let r">{{ r.roomId }}</td>
+    </ng-container>
+
+    <!-- Room Name -->
+    <ng-container matColumnDef="roomName">
+      <th mat-header-cell *matHeaderCellDef>Room Name</th>
+      <td mat-cell *matCellDef="let r">{{ r.roomName }}</td>
+    </ng-container>
+
+    <!-- Room No -->
+    <ng-container matColumnDef="roomNo">
+      <th mat-header-cell *matHeaderCellDef>Room No</th>
+      <td mat-cell *matCellDef="let r">{{ r.roomNo }}</td>
+    </ng-container>
+
+    <!-- Guest House -->
+    <ng-container matColumnDef="guestHouse">
+      <th mat-header-cell *matHeaderCellDef>Guest House</th>
+      <td mat-cell *matCellDef="let r">{{ r.guestHouseName }}</td>
+    </ng-container>
+
+    <!-- Description -->
+    <ng-container matColumnDef="roomDescription">
+      <th mat-header-cell *matHeaderCellDef>Description</th>
+      <td mat-cell *matCellDef="let r">
+        <span class="desc">{{ r.roomDescription }}</span>
+      </td>
+    </ng-container>
+
+    <!-- Status -->
+    <ng-container matColumnDef="activeStatus">
+      <th mat-header-cell *matHeaderCellDef>Status</th>
+      <td mat-cell *matCellDef="let r">
+        <span
+          [ngClass]="{
+            'active-badge': r.activeStatus === 'Active',
+            'inactive-badge': r.activeStatus === 'Inactive'
+          }"
+        >
+          {{ r.activeStatus }}
+        </span>
+      </td>
+    </ng-container>
+
+    <!-- Actions -->
+    <ng-container matColumnDef="actions">
+      <th mat-header-cell *matHeaderCellDef>Actions</th>
+      <td mat-cell *matCellDef="let r" class="action-buttons">
+        <button mat-icon-button color="primary" (click)="editRoom(r)">
+          <mat-icon>edit</mat-icon>
+        </button>
+
+        <button mat-icon-button color="warn" (click)="deleteRoom(r.roomId)">
+          <mat-icon>delete</mat-icon>
+        </button>
+      </td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+    <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+  </table>
+
+  <!-- Paginator -->
+  <mat-paginator
+    [pageSize]="10"
+    [pageSizeOptions]="[10, 25, 50]"
+    showFirstLastButtons
+  >
+  </mat-paginator>
+</div>

@@ -1,0 +1,124 @@
+<div class="header-area">
+  <h2 class="title">
+    <mat-icon class="title-icon">group</mat-icon>
+    User Master
+  </h2>
+
+  <!-- Role Filter -->
+  <mat-form-field appearance="outline" class="dropdown-field">
+    <mat-label>Filter by Role</mat-label>
+    <mat-select [(value)]="selectedRole" (selectionChange)="filterUsers()">
+      <mat-option [value]="null">All</mat-option>
+      <mat-option *ngFor="let r of roles" [value]="r">{{ r }}</mat-option>
+    </mat-select>
+  </mat-form-field>
+
+  <!-- Status Filter -->
+  <mat-form-field appearance="outline" class="dropdown-field">
+    <mat-label>Status</mat-label>
+    <mat-select [(value)]="selectedStatus" (selectionChange)="filterUsers()">
+      <mat-option [value]="null">All</mat-option>
+      <mat-option value="Active">Active</mat-option>
+      <mat-option value="Inactive">Inactive</mat-option>
+    </mat-select>
+  </mat-form-field>
+
+  <!-- Clear Button -->
+  <button
+    mat-stroked-button
+    color="primary"
+    class="clear-btn"
+    (click)="clearFilters()"
+  >
+    <mat-icon>filter_alt_off</mat-icon>
+    Clear Filters
+  </button>
+
+  <button mat-flat-button color="primary" (click)="addUser()">
+    <mat-icon>person_add</mat-icon>
+    Add User
+  </button>
+</div>
+
+<!-- USER TABLE -->
+<table
+  mat-table
+  [dataSource]="dataSource"
+  class="mat-elevation-z8 full-width-table user-table"
+>
+  <!-- User ID -->
+  <ng-container matColumnDef="userId">
+    <th mat-header-cell *matHeaderCellDef>User ID</th>
+    <td mat-cell *matCellDef="let u">{{ u.userId }}</td>
+  </ng-container>
+
+  <!-- Full Name -->
+  <ng-container matColumnDef="name">
+    <th mat-header-cell *matHeaderCellDef>Name</th>
+    <td mat-cell *matCellDef="let u">{{ u.firstName }} {{ u.lastName }}</td>
+  </ng-container>
+
+  <!-- Username -->
+  <ng-container matColumnDef="username">
+    <th mat-header-cell *matHeaderCellDef>Username</th>
+    <td mat-cell *matCellDef="let u">{{ u.username }}</td>
+  </ng-container>
+
+  <!-- Email -->
+  <ng-container matColumnDef="email">
+    <th mat-header-cell *matHeaderCellDef>Email</th>
+    <td mat-cell *matCellDef="let u">{{ u.emailId }}</td>
+  </ng-container>
+
+  <!-- Contact Number -->
+  <ng-container matColumnDef="contact">
+    <th mat-header-cell *matHeaderCellDef>Contact</th>
+    <td mat-cell *matCellDef="let u">{{ u.contactNumber }}</td>
+  </ng-container>
+
+  <!-- Role -->
+  <ng-container matColumnDef="role">
+    <th mat-header-cell *matHeaderCellDef>Role</th>
+    <td mat-cell *matCellDef="let u">{{ u.role }}</td>
+  </ng-container>
+
+  <!-- Active Status -->
+  <ng-container matColumnDef="active">
+    <th mat-header-cell *matHeaderCellDef>Status</th>
+    <td mat-cell *matCellDef="let u">
+      <span
+        [ngClass]="{
+          'active-badge': u.activeStatus === 'Active',
+          'inactive-badge': u.activeStatus === 'Inactive'
+        }"
+      >
+        {{ u.activeStatus }}
+      </span>
+    </td>
+  </ng-container>
+
+  <!-- Actions -->
+  <ng-container matColumnDef="actions">
+    <th mat-header-cell *matHeaderCellDef>Actions</th>
+    <td mat-cell *matCellDef="let u">
+      <button mat-icon-button color="primary" (click)="editUser(u)">
+        <mat-icon>edit</mat-icon>
+      </button>
+
+      <button mat-icon-button color="warn" (click)="deleteUser(u.userId)">
+        <mat-icon>delete</mat-icon>
+      </button>
+    </td>
+  </ng-container>
+
+  <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+  <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+</table>
+
+<mat-paginator
+  [pageSize]="10"
+  [pageSizeOptions]="[10, 25, 50]"
+  showFirstLastButtons
+  class="paginator"
+>
+</mat-paginator>

@@ -1,0 +1,13 @@
+.booked-date {
+  background: #ffcccc !important;
+  border-radius: 50%;
+}
+
+.available-date {
+  background: #ccffcc !important;
+  border-radius: 50%;
+}
+
+.calendar-card {
+  padding: 16px;
+}

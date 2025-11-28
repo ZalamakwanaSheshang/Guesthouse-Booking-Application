@@ -1,0 +1,86 @@
+/* Layout */
+
+.sidenav-container {
+  height: 100vh;
+}
+
+.sidenav {
+  width: 240px;
+  background: #fafafa;
+  border-right: 1px solid #e0e0e0;
+  padding-top: 10px;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Sidebar Header */
+.sidebar-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px;
+  font-size: 18px;
+  font-weight: 600;
+  border-bottom: 1px solid #ddd;
+}
+
+.sidebar-header mat-icon {
+  color: #3f51b5;
+}
+
+/* Sidebar logo */
+.logo {
+  width: 170px;
+}
+
+/* Sidebar Items */
+mat-nav-list a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+mat-nav-list a:hover {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+mat-nav-list mat-icon {
+  color: #616161;
+}
+
+/* Active Link Highlight */
+.active-link {
+  background: rgba(63, 81, 181, 0.12) !important;
+  border-left: 4px solid #3f51b5;
+  padding-left: 12px;
+  font-weight: 600;
+}
+
+.master-panel mat-icon {
+  margin-right: 8px;
+}
+
+/* Toolbar Styling */
+.top-toolbar {
+  display: flex;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.user-btn {
+  color: white;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Content */
+.content-container {
+  padding: 20px;
+}

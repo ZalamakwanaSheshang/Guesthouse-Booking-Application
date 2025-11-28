@@ -1,0 +1,124 @@
+<mat-card class="booking-card">
+  <h2 class="title">Book Your Stay</h2>
+
+  <form [formGroup]="form">
+    <!-- DATE SECTION -->
+    <div class="date-row">
+      <!-- CHECK-IN -->
+      <mat-form-field appearance="outline" class="full">
+        <mat-label>Check-In</mat-label>
+        <input
+          matInput
+          formControlName="checkInDate"
+          [matDatepicker]="dp1"
+          [min]="today"
+          (dateChange)="checkAvailability()"
+        />
+        <mat-datepicker-toggle matSuffix [for]="dp1"></mat-datepicker-toggle>
+        <mat-datepicker #dp1></mat-datepicker>
+
+        <mat-error *ngIf="form.get('checkInDate')?.hasError('required')">
+          Check-in date is required.
+        </mat-error>
+      </mat-form-field>
+
+      <!-- CHECK-OUT -->
+      <mat-form-field appearance="outline" class="full">
+        <mat-label>Check-Out</mat-label>
+        <input
+          matInput
+          formControlName="checkOutDate"
+          [matDatepicker]="dp2"
+          [min]="form.value.checkInDate || today"
+          (dateChange)="checkAvailability()"
+        />
+        <mat-datepicker-toggle matSuffix [for]="dp2"></mat-datepicker-toggle>
+        <mat-datepicker #dp2></mat-datepicker>
+
+        <mat-error *ngIf="form.get('checkOutDate')?.hasError('required')">
+          Check-out date is required.
+        </mat-error>
+      </mat-form-field>
+    </div>
+
+    <!-- GUEST HOUSE -->
+    <mat-form-field appearance="outline" class="full">
+      <mat-label>Guest House</mat-label>
+      <mat-select
+        formControlName="guestHouseId"
+        (selectionChange)="onGuestHouseChange()"
+      >
+        <mat-option *ngFor="let gh of guestHouses" [value]="gh.guestHouseId">
+          {{ gh.guestHouseName }}
+        </mat-option>
+      </mat-select>
+
+      <mat-error *ngIf="form.get('guestHouseId')?.hasError('required')">
+        Please select a guest house.
+      </mat-error>
+    </mat-form-field>
+
+    <!-- ROOM -->
+    <mat-form-field appearance="outline" class="full" *ngIf="rooms.length > 0">
+      <mat-label>Room</mat-label>
+      <mat-select formControlName="roomId" (selectionChange)="onRoomChange()">
+        <mat-option *ngFor="let r of rooms" [value]="r.roomId">
+          {{ r.roomName }} ({{ r.roomNo }})
+        </mat-option>
+      </mat-select>
+
+      <mat-error *ngIf="form.get('roomId')?.hasError('required')">
+        Please select a room.
+      </mat-error>
+    </mat-form-field>
+
+    <!-- BED -->
+    <mat-form-field appearance="outline" class="full" *ngIf="beds.length > 0">
+      <mat-label>Bed</mat-label>
+
+      <mat-select formControlName="bedId">
+        <mat-option
+          *ngFor="let b of beds"
+          [value]="b.bedId"
+          [disabled]="bookedBedIds.includes(b.bedId)"
+        >
+          {{ b.bedNo }} — {{ b.roomName }}
+          <span *ngIf="bookedBedIds.includes(b.bedId)" class="bed-booked">
+            (Booked)
+          </span>
+        </mat-option>
+      </mat-select>
+
+      <mat-error *ngIf="form.get('bedId')?.hasError('required')">
+        Please select a bed.
+      </mat-error>
+    </mat-form-field>
+
+    <!-- BED CALENDAR -->
+    <app-bed-calendar
+      *ngIf="form.value.bedId"
+      [bedId]="form.value.bedId"
+    ></app-bed-calendar>
+
+    <!-- REASON -->
+    <mat-form-field appearance="outline" class="full">
+      <mat-label>Booking Reason</mat-label>
+      <textarea matInput rows="3" formControlName="bookingReason"></textarea>
+
+      <mat-error *ngIf="form.get('bookingReason')?.hasError('required')">
+        Booking reason is required.
+      </mat-error>
+    </mat-form-field>
+
+    <!-- SUBMIT BUTTON -->
+    <button
+      mat-flat-button
+      color="primary"
+      class="submit-btn"
+      (click)="submit()"
+      [disabled]="form.invalid"
+    >
+      Submit Booking
+    </button>
+  </form>
+</mat-card>

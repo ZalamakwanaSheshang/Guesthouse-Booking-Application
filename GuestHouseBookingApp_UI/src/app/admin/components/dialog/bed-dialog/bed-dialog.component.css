@@ -1,0 +1,36 @@
+.dialog-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+  font-size: 22px;
+  padding-bottom: 10px;
+}
+
+.title-icon {
+  font-size: 26px;
+  color: #1976d2;
+}
+
+.dialog-content {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  padding-top: 10px;
+}
+
+.full {
+  width: 100%;
+}
+
+mat-form-field {
+  width: 100%;
+}
+
+.dialog-actions {
+  padding: 10px 0 5px 0;
+}
+
+button[mat-flat-button] {
+  padding: 4px 22px;
+}

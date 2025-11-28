@@ -1,0 +1,36 @@
+.dialog-title {
+  display: flex;
+  align-items: center;
+  font-size: 22px;
+  font-weight: 600;
+  padding-bottom: 10px;
+}
+
+.dialog-icon {
+  font-size: 28px;
+  margin-right: 10px;
+  color: #1976d2;
+}
+
+.dialog-body {
+  padding-top: 10px;
+}
+
+.full {
+  width: 100%;
+  margin-bottom: 15px;
+}
+
+mat-form-field {
+  width: 100%;
+}
+
+.dialog-actions {
+  padding: 15px 10px;
+  border-top: 1px solid #e0e0e0;
+}
+
+mat-dialog-content {
+  max-height: 70vh;
+  overflow-y: auto;
+}

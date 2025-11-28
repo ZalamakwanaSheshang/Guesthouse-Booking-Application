@@ -1,0 +1,53 @@
+<h2 mat-dialog-title class="dialog-title">
+  <mat-icon class="title-icon">home_work</mat-icon>
+  {{ data ? "Edit Guest House" : "Add Guest House" }}
+</h2>
+
+<mat-dialog-content [formGroup]="form" class="dialog-body">
+  <mat-form-field appearance="outline" class="full">
+    <mat-label>Guest House Name</mat-label>
+    <input matInput formControlName="guestHouseName" />
+    <mat-icon matSuffix>business</mat-icon>
+    <mat-error *ngIf="form.controls['guestHouseName'].hasError('required')">
+      Name is required
+    </mat-error>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" class="full">
+    <mat-label>Address</mat-label>
+    <textarea matInput rows="3" formControlName="guestHouseAddress"></textarea>
+    <mat-icon matSuffix>location_on</mat-icon>
+    <mat-error *ngIf="form.controls['guestHouseAddress'].hasError('required')">
+      Address is required
+    </mat-error>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" class="full">
+    <mat-label>Contact Email</mat-label>
+    <input matInput formControlName="contactEmail" />
+    <mat-icon matSuffix>email</mat-icon>
+    <mat-error *ngIf="form.controls['contactEmail'].hasError('email')">
+      Invalid email format
+    </mat-error>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" class="full">
+    <mat-label>Contact Number</mat-label>
+    <input matInput formControlName="contactNumber" />
+    <mat-icon matSuffix>call</mat-icon>
+  </mat-form-field>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end" class="dialog-actions">
+  <button mat-button class="cancel-btn" (click)="close()">Cancel</button>
+  <button
+    mat-flat-button
+    color="primary"
+    class="save-btn"
+    (click)="save()"
+    [disabled]="form.invalid"
+  >
+    <mat-icon>check</mat-icon>
+    Save
+  </button>
+</mat-dialog-actions>

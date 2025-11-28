@@ -1,0 +1,117 @@
+<div class="masters-header">
+  <div class="left">
+    <h2>Guest Houses</h2>
+    <p class="subtitle">Manage all guest houses in the system</p>
+  </div>
+
+  <div class="right-actions">
+    <mat-form-field appearance="outline" class="status-filter">
+      <mat-label>Status</mat-label>
+      <mat-select
+        [(value)]="selectedStatus"
+        (selectionChange)="applyStatusFilter()"
+      >
+        <mat-option [value]="null">All</mat-option>
+        <mat-option value="Active">Active</mat-option>
+        <mat-option value="Inactive">Inactive</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <button mat-flat-button color="primary" class="add-btn" (click)="add()">
+      <mat-icon>add</mat-icon>
+      Add Guest House
+    </button>
+  </div>
+</div>
+
+<!-- MATERIAL TABLE -->
+<div class="table-wrapper">
+  <table
+    mat-table
+    [dataSource]="dataSource"
+    class="mat-elevation-z2 custom-table"
+  >
+    <!-- ID -->
+    <ng-container matColumnDef="guestHouseId">
+      <th mat-header-cell *matHeaderCellDef>ID</th>
+      <td mat-cell *matCellDef="let gh">{{ gh.guestHouseId }}</td>
+    </ng-container>
+
+    <!-- NAME -->
+    <ng-container matColumnDef="guestHouseName">
+      <th mat-header-cell *matHeaderCellDef>Name</th>
+      <td mat-cell *matCellDef="let gh">{{ gh.guestHouseName }}</td>
+    </ng-container>
+
+    <!-- ADDRESS -->
+    <ng-container matColumnDef="guestHouseAddress">
+      <th mat-header-cell *matHeaderCellDef>Address</th>
+      <td mat-cell *matCellDef="let gh">{{ gh.guestHouseAddress }}</td>
+    </ng-container>
+
+    <!-- EMAIL -->
+    <ng-container matColumnDef="contactEmail">
+      <th mat-header-cell *matHeaderCellDef>Email</th>
+      <td mat-cell *matCellDef="let gh">{{ gh.contactEmail }}</td>
+    </ng-container>
+
+    <!-- MOBILE -->
+    <ng-container matColumnDef="contactNumber">
+      <th mat-header-cell *matHeaderCellDef>Contact Number</th>
+      <td mat-cell *matCellDef="let gh">{{ gh.contactNumber }}</td>
+    </ng-container>
+
+    <!-- STATUS -->
+    <ng-container matColumnDef="activeStatus">
+      <th mat-header-cell *matHeaderCellDef>Status</th>
+      <td mat-cell *matCellDef="let gh">
+        <span
+          [ngClass]="{
+            'active-badge': gh.activeStatus === 'Active',
+            'inactive-badge': gh.activeStatus === 'Inactive'
+          }"
+          class="status-chip"
+        >
+          {{ gh.activeStatus }}
+        </span>
+      </td>
+    </ng-container>
+
+    <!-- ACTIONS -->
+    <ng-container matColumnDef="actions">
+      <th mat-header-cell *matHeaderCellDef class="action-col">Actions</th>
+      <td mat-cell *matCellDef="let gh" class="action-col">
+        <button
+          mat-icon-button
+          color="primary"
+          (click)="edit(gh)"
+          matTooltip="Edit"
+        >
+          <mat-icon>edit</mat-icon>
+        </button>
+
+        <button
+          mat-icon-button
+          color="warn"
+          (click)="delete(gh.guestHouseId)"
+          matTooltip="Delete"
+        >
+          <mat-icon>delete</mat-icon>
+        </button>
+      </td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+    <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+
+    <tr class="empty-row" *ngIf="dataSource.data.length === 0">
+      <td colspan="7">No Guest Houses Found</td>
+    </tr>
+  </table>
+
+  <mat-paginator
+    [pageSize]="10"
+    [pageSizeOptions]="[10, 25, 50]"
+    showFirstLastButtons
+  ></mat-paginator>
+</div>

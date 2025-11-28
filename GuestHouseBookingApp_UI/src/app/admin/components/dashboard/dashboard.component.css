@@ -1,0 +1,205 @@
+/* Header Section */
+.dashboard-header {
+  margin-bottom: 20px;
+}
+
+.dashboard-header h1 {
+  font-size: 32px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.dashboard-header .subtitle {
+  font-size: 14px;
+  color: #777;
+  margin-top: 4px;
+}
+
+/* Metric Cards */
+.metric-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 18px;
+}
+
+.metric-card {
+  display: flex;
+  align-items: center;
+  justify-items: center;
+  padding: 18px;
+  color: white;
+  border-radius: 14px;
+  box-shadow: 0px 4px 14px rgba(0, 0, 0, 0.1);
+  animation: fadeInUp 0.5s ease;
+}
+
+.metric-card .icon {
+  font-size: 46px;
+  /* margin-right: 20px; */
+  opacity: 0.9;
+}
+
+.metric-card .icon mat-icon {
+  font-size: 48px;
+  height: 48px;
+  width: 48px;
+}
+
+.metric-card .label {
+  font-size: 14px;
+  opacity: 0.9;
+  margin: 0;
+}
+
+.metric-card h2 {
+  font-size: 32px;
+  margin: 0;
+  font-weight: 700;
+}
+
+.content {
+  justify-items: center;
+}
+/* Card Colors */
+.card-users {
+  background: linear-gradient(135deg, #2196f3, #64b5f6);
+}
+
+.card-guesthouse {
+  background: linear-gradient(135deg, #673ab7, #9575cd);
+}
+
+.card-rooms {
+  background: linear-gradient(135deg, #ff9800, #ffb74d);
+}
+
+.card-beds {
+  background: linear-gradient(135deg, #009688, #4db6ac);
+}
+
+.card-pending {
+  background: linear-gradient(135deg, #ff7043, #ff8a65);
+}
+
+.card-approved {
+  background: linear-gradient(135deg, #66bb6a, #81c784);
+}
+
+/* Chart Cards */
+.charts-grid {
+  margin-top: 30px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+  gap: 20px;
+}
+
+.chart-card {
+  padding: 14px;
+  border-radius: 12px;
+}
+
+.chart-wrapper {
+  padding: 10px;
+  margin-top: 10px;
+}
+
+canvas {
+  max-height: 330px !important;
+}
+
+/* Animation */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Quick Links */
+.quick-links {
+  display: flex;
+  gap: 15px;
+  margin: 25px 0;
+}
+
+.link-card {
+  width: 170px;
+  text-align: center;
+  padding: 15px;
+  cursor: pointer;
+  border-radius: 14px;
+  transition: 0.3s;
+}
+
+.link-card:hover {
+  transform: translateY(-5px);
+  background: #f1f1f1;
+}
+
+.link-card mat-icon {
+  font-size: 40px;
+  color: #1976d2;
+}
+
+.link-card p {
+  margin-top: 10px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* Timeline */
+.timeline-card {
+  margin-top: 25px;
+  padding: 20px;
+}
+
+.timeline {
+  display: flex;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  margin-right: 10px;
+}
+
+.dot.approved {
+  background: #4caf50;
+}
+.dot.pending {
+  background: #ff9800;
+}
+.dot.cancelled {
+  background: #f44336;
+}
+
+/* Heatmap Bars */
+.chart-card {
+  margin-top: 25px;
+}
+
+/* Skeleton Loader Placeholder */
+.skeleton {
+  background: linear-gradient(90deg, #e0e0e0, #f5f5f5, #e0e0e0);
+  background-size: 200%;
+  animation: shimmer 1.6s infinite;
+  border-radius: 14px;
+  height: 70px;
+  margin-bottom: 12px;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}

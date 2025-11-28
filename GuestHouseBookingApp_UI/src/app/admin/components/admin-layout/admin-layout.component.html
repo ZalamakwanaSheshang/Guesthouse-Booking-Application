@@ -1,0 +1,165 @@
+<mat-sidenav-container class="sidenav-container">
+  <!-- SIDEBAR -->
+  <mat-sidenav #drawer mode="side" opened class="sidenav">
+    <div class="sidebar-header">
+      <mat-icon>admin_panel_settings</mat-icon>
+      <span>ADMIN</span>
+    </div>
+
+    <mat-nav-list>
+      <!-- Dashboard -->
+      <a
+        mat-list-item
+        routerLink="/admin/dashboard"
+        routerLinkActive="active-link"
+      >
+        <div class="nav-item">
+          <mat-icon>dashboard</mat-icon>
+          <span>Dashboard</span>
+        </div>
+      </a>
+
+      <!-- Booking Management -->
+      <a
+        mat-list-item
+        routerLink="/admin/booking-management"
+        routerLinkActive="active-link"
+      >
+        <div class="nav-item">
+          <mat-icon>fact_check</mat-icon>
+          <span>Booking Management</span>
+        </div>
+      </a>
+
+      <!-- Book Room -->
+      <a
+        mat-list-item
+        routerLink="/admin/book-room"
+        routerLinkActive="active-link"
+      >
+        <div class="nav-item">
+          <mat-icon>event_available</mat-icon>
+          <span>Book Room</span>
+        </div>
+      </a>
+
+      <!-- My Bookings -->
+      <a
+        mat-list-item
+        routerLink="/admin/my-bookings"
+        routerLinkActive="active-link"
+      >
+        <div class="nav-item">
+          <mat-icon>history</mat-icon>
+          <span>My Bookings</span>
+        </div>
+      </a>
+
+      <!-- Profile -->
+      <!-- <a
+        mat-list-item
+        routerLink="/admin/profile"
+        routerLinkActive="active-link"
+      >
+        <mat-icon>person</mat-icon>
+        <span>Profile</span>
+      </a> -->
+
+      <!-- MASTER SECTION -->
+      <mat-expansion-panel class="master-panel">
+        <mat-expansion-panel-header>
+          <mat-panel-title>
+            <mat-icon>apps</mat-icon>
+            <span>Masters</span>
+          </mat-panel-title>
+        </mat-expansion-panel-header>
+
+        <mat-nav-list>
+          <a
+            mat-list-item
+            routerLink="/admin/masters/guest-house"
+            routerLinkActive="active-link"
+          >
+            <div class="nav-item">
+              <mat-icon>home_work</mat-icon>
+              <span>Guest House</span>
+            </div>
+          </a>
+
+          <a
+            mat-list-item
+            routerLink="/admin/masters/room"
+            routerLinkActive="active-link"
+          >
+            <div class="nav-item">
+              <mat-icon>meeting_room</mat-icon>
+              <span>Room</span>
+            </div>
+          </a>
+
+          <a
+            mat-list-item
+            routerLink="/admin/masters/bed"
+            routerLinkActive="active-link"
+          >
+            <div class="nav-item">
+              <mat-icon>bed</mat-icon>
+              <span>Bed</span>
+            </div>
+          </a>
+
+          <a
+            mat-list-item
+            routerLink="/admin/masters/users"
+            routerLinkActive="active-link"
+          >
+            <div class="nav-item">
+              <mat-icon>group</mat-icon>
+              <span>Users</span>
+            </div>
+          </a>
+        </mat-nav-list>
+      </mat-expansion-panel>
+    </mat-nav-list>
+  </mat-sidenav>
+
+  <!-- MAIN CONTENT AREA -->
+  <mat-sidenav-content class="sidenav-content">
+    <mat-toolbar color="primary" class="top-toolbar">
+      <button mat-icon-button (click)="drawer.toggle()">
+        <mat-icon>menu</mat-icon>
+      </button>
+      <!-- <span class="flex-spacer"></span>
+      <img
+        class="logo"
+        src="assets\images\LoginLogo.png"
+        alt="Welcome to SkillStack!"
+      /> -->
+
+      <span class="flex-spacer"></span>
+
+      <!-- USER MENU -->
+      <button mat-button [matMenuTriggerFor]="menu" class="user-btn">
+        <mat-icon>account_circle</mat-icon>
+        {{ username }}
+        <mat-icon>arrow_drop_down</mat-icon>
+      </button>
+
+      <mat-menu #menu="matMenu">
+        <button mat-menu-item routerLink="/admin/profile">
+          <mat-icon>person</mat-icon>
+          <span>Profile</span>
+        </button>
+
+        <button mat-menu-item (click)="logout()">
+          <mat-icon>logout</mat-icon>
+          <span>Logout</span>
+        </button>
+      </mat-menu>
+    </mat-toolbar>
+
+    <div class="content-container">
+      <router-outlet></router-outlet>
+    </div>
+  </mat-sidenav-content>
+</mat-sidenav-container>

@@ -1,0 +1,68 @@
+<h2 mat-dialog-title class="dialog-title">
+  <mat-icon class="dialog-icon">meeting_room</mat-icon>
+  {{ data?.roomId ? "Edit Room" : "Add Room" }}
+</h2>
+
+<mat-dialog-content [formGroup]="form" class="dialog-body">
+  <!-- Guest House (Add Mode) -->
+  <mat-form-field appearance="outline" class="full" *ngIf="!data?.roomId">
+    <mat-label>Select Guest House</mat-label>
+    <mat-select formControlName="guestHouseId">
+      <mat-option *ngFor="let gh of guestHouses" [value]="gh.guestHouseId">
+        {{ gh.guestHouseName }}
+      </mat-option>
+    </mat-select>
+
+    <mat-error *ngIf="form.controls['guestHouseId'].hasError('required')">
+      Guest House is required
+    </mat-error>
+  </mat-form-field>
+
+  <!-- Guest House (Edit Mode) -->
+  <mat-form-field appearance="outline" class="full" *ngIf="data?.roomId">
+    <mat-label>Guest House</mat-label>
+    <input matInput [value]="data.guestHouseName" disabled />
+  </mat-form-field>
+
+  <!-- Room Name -->
+  <mat-form-field appearance="outline" class="full">
+    <mat-label>Room Name</mat-label>
+    <input matInput formControlName="roomName" />
+    <mat-icon matSuffix>home_work</mat-icon>
+
+    <mat-error *ngIf="form.controls['roomName'].hasError('required')">
+      Room name is required
+    </mat-error>
+  </mat-form-field>
+
+  <!-- Room Number -->
+  <mat-form-field appearance="outline" class="full">
+    <mat-label>Room Number</mat-label>
+    <input matInput formControlName="roomNo" />
+    <mat-icon matSuffix>tag</mat-icon>
+
+    <mat-error *ngIf="form.controls['roomNo'].hasError('required')">
+      Room number is required
+    </mat-error>
+  </mat-form-field>
+
+  <!-- Description -->
+  <mat-form-field appearance="outline" class="full">
+    <mat-label>Description</mat-label>
+    <textarea matInput rows="3" formControlName="roomDescription"></textarea>
+    <mat-icon matSuffix>description</mat-icon>
+  </mat-form-field>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end" class="dialog-actions">
+  <button mat-stroked-button color="warn" (click)="close()">Cancel</button>
+
+  <button
+    mat-flat-button
+    color="primary"
+    (click)="save()"
+    [disabled]="form.invalid"
+  >
+    Save
+  </button>
+</mat-dialog-actions>

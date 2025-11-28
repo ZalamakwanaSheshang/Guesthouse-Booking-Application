@@ -1,0 +1,84 @@
+/* Full-height container */
+.sidenav-container {
+  height: 100vh;
+  overflow: hidden !important;
+}
+
+/* SIDEBAR */
+.sidenav {
+  width: 15rem;
+  background: #ffffff;
+  border-right: 1px solid #e0e0e0;
+  padding: 0;
+  overflow-x: hidden !important; /* ✨ Fix horizontal scrollbar */
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Sidebar title with icon */
+.side-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px;
+  font-size: 18px;
+  font-weight: 600;
+  border-bottom: 1px solid #ddd;
+}
+/* Sidebar Header */
+
+.panel-icon {
+  /* font-size: 28px; */
+  color: #3f51b5;
+}
+
+/* Navigation */
+.nav-list a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  transition: background 0.2s ease-in-out;
+}
+
+.nav-list a:hover {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.nav-icon {
+  font-size: 22px;
+}
+
+/* Active link styling */
+.active-link {
+  background: rgba(63, 81, 181, 0.12) !important;
+  border-left: 4px solid #3f51b5;
+  padding-left: 12px;
+  font-weight: 600;
+}
+
+/* HEADER */
+
+/* Toolbar Styling */
+.top-toolbar {
+  display: flex;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.user-btn {
+  color: white;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Content */
+.content-container {
+  padding: 20px;
+}

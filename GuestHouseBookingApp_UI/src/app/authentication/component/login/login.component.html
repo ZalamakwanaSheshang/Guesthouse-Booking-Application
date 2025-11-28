@@ -1,0 +1,65 @@
+<div class="loginForm">
+  <div class="bg1"></div>
+  <div class="bg2"></div>
+  <div class="bg3"></div>
+
+  <div class="login-container">
+    <mat-card class="login-card">
+      <div class="companyIntro">
+        <img src="assets\images\LoginLogo.png" alt="Welcome to SkillStack!" />
+        <!-- <img src="assets\images\appIntro.png" alt="Welcome to SkillStack!" /> -->
+      </div>
+      <div class="heading">
+        <mat-card-title>Login</mat-card-title>
+        <div>Welcome! Login to Your Account for Guesthouse Booking.</div>
+      </div>
+
+      <mat-card-content>
+        <form class="formField" [formGroup]="loginForm" (ngSubmit)="onLogin()">
+          <mat-form-field class="full-width" appearance="outline">
+            <mat-label>Username</mat-label>
+            <input matInput type="text" formControlName="username" required />
+            <mat-icon matPrefix>person</mat-icon>
+            <mat-error *ngIf="loginForm.get('username')?.hasError('required')">
+              Username is required
+            </mat-error>
+            <mat-error *ngIf="loginForm.get('username')?.hasError('minlength')">
+              Username must be at least 4 characters
+            </mat-error>
+          </mat-form-field>
+
+          <mat-form-field class="full-width" appearance="outline">
+            <mat-label>Password</mat-label>
+            <input
+              matInput
+              formControlName="password"
+              type="password"
+              required
+            />
+            <mat-icon matPrefix>lock</mat-icon>
+            <mat-error *ngIf="loginForm.get('password')?.hasError('required')">
+              Password is required
+            </mat-error>
+            <mat-error *ngIf="loginForm.get('password')?.hasError('minlength')">
+              Password must be at least 4 characters
+            </mat-error>
+          </mat-form-field>
+
+          <button
+            mat-raised-button
+            color="primary"
+            type="submit"
+            [disabled]="loginForm.invalid"
+            class="full-width btn"
+          >
+            Login
+          </button>
+
+          <div class="forgot-link">
+            <a (click)="openForgotPassword()">Forgot Password?</a>
+          </div>
+        </form>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>
